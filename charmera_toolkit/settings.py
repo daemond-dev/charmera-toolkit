@@ -53,6 +53,8 @@ FIELD_NAMES = {
     0x51: "standby after n minutes idle: speaker amp off, audio stopped (default 2)",
     0x52: "field 0x52 (changes in the dumps)",
     0x53: "field 0x53 (changes in the dumps)",
+    0x61: "boot-last-mode mod: 1 = start in video, else photo (unused by stock v012)",
+    0x62: "remember-look mod: the photo look to restore, 0 none, 1-3 colour effects (3 = B&W), 4-7 frames, 8-11 pixel filters (unused by stock v012)",
     0xdf: "field 0xdf (default 9)",
 }
 

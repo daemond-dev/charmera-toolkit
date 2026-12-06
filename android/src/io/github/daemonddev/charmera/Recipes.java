@@ -24,11 +24,11 @@ final class Recipes {
     };
 
     /** One entry per mod, in the order mods are applied. */
-    static final String[] MOD_IDS = {"v006/sensor-probe", "v006/ov9732-port", "v006/volume-led", "v012/volume-led", "v012/exif", "v012/boot-last-mode", "v012/capture-flash"};
-    static final String[] MOD_BASES = {"v006", "v006", "v006", "v012", "v012", "v012", "v012"};
-    static final String[] MOD_NAMES = {"sensor-probe", "ov9732-port", "volume-led", "volume-led", "exif", "boot-last-mode", "capture-flash"};
-    static final String[] MOD_TITLES = {"Sensor-ID probe", "OV9732 port", "Volume and LED rows", "Volume and LED rows", "EXIF dates", "Boot to the last mode", "Capture flash"};
-    static final String[] MOD_STATUS = {"tested", "tested", "tested", "tested", "tested", "tested", "tested"};
+    static final String[] MOD_IDS = {"v006/sensor-probe", "v006/ov9732-port", "v006/volume-led", "v012/volume-led", "v012/exif", "v012/boot-last-mode", "v012/capture-flash", "v012/remember-look"};
+    static final String[] MOD_BASES = {"v006", "v006", "v006", "v012", "v012", "v012", "v012", "v012"};
+    static final String[] MOD_NAMES = {"sensor-probe", "ov9732-port", "volume-led", "volume-led", "exif", "boot-last-mode", "capture-flash", "remember-look"};
+    static final String[] MOD_TITLES = {"Sensor-ID probe", "OV9732 port", "Volume and LED rows", "Volume and LED rows", "EXIF dates", "Boot to the last mode", "Capture flash", "Remember the filter or frame"};
+    static final String[] MOD_STATUS = {"tested", "tested", "tested", "tested", "tested", "tested", "tested", "experimental"};
     static final String[] MOD_DESCRIPTIONS = {
             "A diagnostic for finding out which sensor a camera has. It repairs nothing. In photo mode it reads which image sensor answers on the bus, writes SENSOR.TXT to the card, then stops as before.",
             "Makes the build drive an OmniVision OV9732 instead of the SP140A it was made for, with its own start-up table, exposure and gain, black level and colour tuning (v0.23). It's for an OV9732 camera that was flashed with this build.",
@@ -37,6 +37,7 @@ final class Recipes {
             "Every still photo gets an EXIF block with Make Kodak, Model Charmera, Software v0.26, and the date and time from the camera's clock. Set the date first, because an unset clock gives 2025:01:01.",
             "Power-on goes straight into the mode you last used, photo or video (photo the first time), instead of the SELECT MODE screen. A short press of the power button still opens it.",
             "When you take a photo, the picture area goes black for 120 ms under the on-screen icons, so you can see the shot was taken even at Volume 0.",
+            "Photo mode opens on the filter or frame you last picked (Black & White, a frame, a pixel filter...) instead of always going back to plain colour. Video mode is unchanged.",
     };
     static final String[][] MOD_CONFLICTS = {
             {"v006/ov9732-port", "v006/volume-led"},
@@ -46,8 +47,10 @@ final class Recipes {
             {},
             {},
             {},
+            {},
     };
     static final String[][] MOD_REQUIRES = {
+            {},
             {},
             {},
             {},
@@ -65,6 +68,7 @@ final class Recipes {
             {{0x10753A, 0x89712, 0x26E}},
             {},
             {},
+            {},
     };
     static final String[][] MOD_COPY_OLD = {
             {},
@@ -72,6 +76,7 @@ final class Recipes {
             {},
             {},
             {"f5315b99965d780e08683bcfeec8894ef57d5973623c42623a92d520f537d062"},
+            {},
             {},
             {},
     };
@@ -84,6 +89,7 @@ final class Recipes {
             {0x9068, 0x90A0, 0x90A4, 0x9164, 0x91BC, 0x6D028, 0x6D030, 0x6D6C8, 0x6E29C, 0x6E2A4, 0x6E2B0, 0x6E2BC, 0x6E2D0, 0x6E2D4, 0x6E2D8, 0x6E388, 0x6E3AC, 0x6F3CC, 0x89640, 0x89644, 0x89661, 0x8966D, 0x89672, 0x8967A, 0x89682, 0x8968E, 0x896A5, 0x896B6, 0x896C2, 0x896C6, 0x896DA, 0x896E2, 0x896EA, 0x896FE, 0x89980, 0x8998A, 0x89992, 0x8999E, 0x899AC, 0x899BE, 0x899C0, 0x899C4, 0x899CD, 0x899E2, 0x899E4},
             {0x6584, 0x1C6C4, 0x1D79C, 0x62430, 0x62438, 0x62444, 0x62448, 0x6245E, 0x62462, 0x62487},
             {0x163A8, 0x1E170, 0x1E180, 0x89A00, 0x89A03, 0x89A09, 0x89A19, 0x89A1C, 0x89A36, 0x89A38, 0x89A3C, 0x89A55, 0x89A58, 0x89A5E},
+            {0x1D7B4, 0x1DEA4, 0x1DF40, 0x62490},
     };
     static final String[][] MOD_PATCH_BYTES = {
             {
@@ -229,6 +235,12 @@ final class Recipes {
                     "00",
                     "0000cce50c",
                     "54e20000a0434b1b00eb1080bde80000a0e100980800",
+            },
+            {
+                    "3e1301eb",
+                    "791101eb",
+                    "521101eb",
+                    "64109fe564209fe50020d2e56230d1e5020053e16220c1150130a013fa30c1152f2cffea10402de944109fe56240d1e50b0054e30040a08338109fe50040c1e5000054e31080bd08030054e30400a0910000a083222cffeb5f0084e20010a0e30020a0e32cfefeeb1080bde89c05110085f910009c05110085f91000",
             },
     };
     static final String[][] MOD_PATCH_OLD = {
@@ -376,6 +388,12 @@ final class Recipes {
                     "951e29991220ed3cc1515e6936ffe5954321ba97c5ca3d9310d7eb1a263748e3",
                     "10ac3fe56e5a039b7809496dbc9cda584cda9af59fd4c391f21c13751ce3ca95",
             },
+            {
+                    "8136259b269241fa4a12cdedb598f2de44ba9b7c74b54afeb6c139cdb70e627c",
+                    "fc9ed863f9916fefff23322afbc1603d81c6b6badab4a33a054ce96fca48a9eb",
+                    "fc5dc94b0260a6c412d01121caca35211673e095003e947c01d61eaa36a6ae66",
+                    "edb231242d4e078acab484170910818c950fda7e37ff165270805bd3998de11c",
+            },
     };
 
     /** {base, mods joined by ',', stamp, status, label}. */
@@ -402,6 +420,22 @@ final class Recipes {
             {"v012", "v012/volume-led,v012/boot-last-mode,v012/capture-flash", "202611170027", "experimental", "v012 + Volume and LED rows + Boot to the last mode + Capture flash"},
             {"v012", "v012/exif,v012/boot-last-mode,v012/capture-flash", "202611170027", "experimental", "v012 + EXIF dates + Boot to the last mode + Capture flash"},
             {"v012", "v012/volume-led,v012/exif,v012/boot-last-mode,v012/capture-flash", "202611170027", "tested", "v0.27: v012 + Volume/LED + EXIF + boot to last mode + capture flash"},
+            {"v012", "v012/remember-look", "202612060028", "experimental", "v012 + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + Remember the filter or frame"},
+            {"v012", "v012/exif,v012/remember-look", "202612060028", "experimental", "v012 + EXIF dates + Remember the filter or frame"},
+            {"v012", "v012/boot-last-mode,v012/remember-look", "202612060028", "experimental", "v012 + Boot to the last mode + Remember the filter or frame"},
+            {"v012", "v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + Capture flash + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/exif,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + EXIF dates + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/boot-last-mode,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + Boot to the last mode + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + Capture flash + Remember the filter or frame"},
+            {"v012", "v012/exif,v012/boot-last-mode,v012/remember-look", "202612060028", "experimental", "v012 + EXIF dates + Boot to the last mode + Remember the filter or frame"},
+            {"v012", "v012/exif,v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + EXIF dates + Capture flash + Remember the filter or frame"},
+            {"v012", "v012/boot-last-mode,v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + Boot to the last mode + Capture flash + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/exif,v012/boot-last-mode,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + EXIF dates + Boot to the last mode + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/exif,v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + EXIF dates + Capture flash + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/boot-last-mode,v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + Boot to the last mode + Capture flash + Remember the filter or frame"},
+            {"v012", "v012/exif,v012/boot-last-mode,v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + EXIF dates + Boot to the last mode + Capture flash + Remember the filter or frame"},
+            {"v012", "v012/volume-led,v012/exif,v012/boot-last-mode,v012/capture-flash,v012/remember-look", "202612060028", "experimental", "v012 + Volume and LED rows + EXIF dates + Boot to the last mode + Capture flash + Remember the filter or frame"},
     };
 
     /** {base, mods joined by ',', dump id, file name, sha256}: the reviewed file of each set from each dump. */
@@ -449,5 +483,21 @@ final class Recipes {
             {"v012", "v012/exif,v012/boot-last-mode,v012/capture-flash", "v012-clean", "JH_5408202611170027_0FB744AD.bin", "db890f7d273ea27ea47a96ca063478b6892194a868fe68faf2079e28279f5c25"},
             {"v012", "v012/volume-led,v012/exif,v012/boot-last-mode,v012/capture-flash", "v012-original", "JH_5408202611170027_0FA38996.bin", "108af2997b108a05f8edc72a339705e77170061c042eb3b30857ff641b266968"},
             {"v012", "v012/volume-led,v012/exif,v012/boot-last-mode,v012/capture-flash", "v012-clean", "JH_5408202611170027_0FB73A48.bin", "89d8b61e8e01e7e89807c766e01e6106eb589b4f927f69b9e50b3286430c0639"},
+            {"v012", "v012/remember-look", "v012-clean", "JH_5408202612060028_0FB77726.bin", "6a39e52151d778649e42a7f3d11e181df2b2bd19eb52cac0c698c3486fd99753"},
+            {"v012", "v012/volume-led,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB76CC1.bin", "9bb2fa65ac2e6f522090e1ce83883e6475ea720d36bd5966cb1c7d7ecfbfec2a"},
+            {"v012", "v012/exif,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB7446B.bin", "c51b7655174fb05dcc4158df825d250c37bdcb19a80771e3f71ede04aec64679"},
+            {"v012", "v012/boot-last-mode,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB76F08.bin", "92b1e2b612c0f755afee377c0c0ee88412208c0c4eb61092793f9e6ecbfe7a8d"},
+            {"v012", "v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB77C5E.bin", "2f546873dbbca7c31ea920344b5f8eff688264d772ab62af69269c7eb4658730"},
+            {"v012", "v012/volume-led,v012/exif,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB73A06.bin", "b469f4a39983829ae8ebc7cc6f4b066e65e03004c0f1049feda4b52865ae6e77"},
+            {"v012", "v012/volume-led,v012/boot-last-mode,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB764A3.bin", "055f24edb7c45eab60c9eb4e52667451224ae3257c410fb3f8fa7df4819acdb3"},
+            {"v012", "v012/volume-led,v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB771F9.bin", "353bfeb2a557b8007c87a0d7f4728c5800be967311e58f77c452042653947cc3"},
+            {"v012", "v012/exif,v012/boot-last-mode,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB73C4D.bin", "a45e51dcec8de86a6c2a07b1bb147ea24ec9c4d12263aac308e08807456782b4"},
+            {"v012", "v012/exif,v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB749A3.bin", "89336907884d4a01d72c64261044c33a17ddf85b0f7bb81c6d5b3d15cf408dc5"},
+            {"v012", "v012/boot-last-mode,v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB77440.bin", "e273e5fe3850f953c8b682a68c04f2a682447192fe34913af464944de74aa28b"},
+            {"v012", "v012/volume-led,v012/exif,v012/boot-last-mode,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB731E8.bin", "8f1ad385ff189311a50471d9cc2ad5be9a218fcc49581e7016bcdee319f48d65"},
+            {"v012", "v012/volume-led,v012/exif,v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB73F3E.bin", "961465e5b35f7155ae516290bb313991fcf7ca25ec47b8cf0d2cd19f0db734f3"},
+            {"v012", "v012/volume-led,v012/boot-last-mode,v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB769DB.bin", "9faf4748b7236a5286ff9a82ed8b89aa5ff361e5f4f18daf53d20203cdd96a73"},
+            {"v012", "v012/exif,v012/boot-last-mode,v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB74185.bin", "b5f8f723bf9eb426ca69433b72e16a2f65d61ddf583c9bcf33b22662de91091a"},
+            {"v012", "v012/volume-led,v012/exif,v012/boot-last-mode,v012/capture-flash,v012/remember-look", "v012-clean", "JH_5408202612060028_0FB73720.bin", "6c419a4830ee96e1b3d9157e27628b81314729815bb517e97ce3a5a39f8f53ca"},
     };
 }

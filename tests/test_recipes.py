@@ -225,3 +225,25 @@ def test_the_sensor_gate_on_real_images():
     by = {c.name: c for c in verify.verify_update(Path(restore.name), restore.data, stock=factory)}
     assert by["wrong-sensor"].severity == "warn" and "drives the SP140A" in by["wrong-sensor"].detail
     assert not any(not c.ok and c.severity == "fail" for c in by.values())   # warned, not refused: the owner decides
+
+
+def test_remember_look_hooks_land_in_its_cave_and_keep_clear_of_other_mods():
+    """The three hooks are BLs into the new code, which stays inside the dead ssv_wifi block after boot-last-mode's."""
+    mod = next(m for m in DOC["mods"] if m["id"] == "v012/remember-look")
+    va = lambda off: off - 0x200
+
+    def bl_target(at, word):
+        off = int.from_bytes(word, "little") & 0xFFFFFF
+        off -= 0x1000000 if off & 0x800000 else 0
+        return at + 8 + off * 4
+
+    hooks = {va(p["file_offset"]): bytes.fromhex(p["new"]) for p in mod["patches"] if len(p["new"]) == 8}
+    cave = next(p for p in mod["patches"] if len(p["new"]) > 8)
+    lo, hi = va(cave["file_offset"]), va(cave["file_offset"]) + len(cave["new"]) // 2
+    assert set(hooks) == {0x1D5B4, 0x1DCA4, 0x1DD40}
+    assert 0x62288 <= lo and hi <= 0x6240C
+    for at, word in hooks.items():
+        assert word[3] == 0xEB and lo <= bl_target(at, word) < hi
+    other = [m for m in DOC["mods"] if m["base"] == "v012" and m["id"] != mod["id"]]
+    for m in other:                                                # +0x62 is ours; boot-last-mode keeps +0x61
+        assert all("6230d1e5" not in p["new"] and "6220c1e5" not in p["new"] for p in m["patches"])
