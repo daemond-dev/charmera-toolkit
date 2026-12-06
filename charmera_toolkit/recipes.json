@@ -811,6 +811,39 @@
      "old_sha256": "10ac3fe56e5a039b7809496dbc9cda584cda9af59fd4c391f21c13751ce3ca95"
     }
    ]
+  },
+  {
+   "id": "v012/remember-look",
+   "base": "v012",
+   "name": "remember-look",
+   "title": "Remember the filter or frame",
+   "description": "Photo mode opens on the filter or frame you last picked (Black & White, a frame, a pixel filter...) instead of always going back to plain colour. Video mode is unchanged.",
+   "status": "experimental",
+   "conflicts": [],
+   "requires": [],
+   "copies": [],
+   "patches": [
+    {
+     "file_offset": 120756,
+     "new": "3e1301eb",
+     "old_sha256": "8136259b269241fa4a12cdedb598f2de44ba9b7c74b54afeb6c139cdb70e627c"
+    },
+    {
+     "file_offset": 122532,
+     "new": "791101eb",
+     "old_sha256": "fc9ed863f9916fefff23322afbc1603d81c6b6badab4a33a054ce96fca48a9eb"
+    },
+    {
+     "file_offset": 122688,
+     "new": "521101eb",
+     "old_sha256": "fc5dc94b0260a6c412d01121caca35211673e095003e947c01d61eaa36a6ae66"
+    },
+    {
+     "file_offset": 402576,
+     "new": "64109fe564209fe50020d2e56230d1e5020053e16220c1150130a013fa30c1152f2cffea10402de944109fe56240d1e50b0054e30040a08338109fe50040c1e5000054e31080bd08030054e30400a0910000a083222cffeb5f0084e20010a0e30020a0e32cfefeeb1080bde89c05110085f910009c05110085f91000",
+     "old_sha256": "edb231242d4e078acab484170910818c950fda7e37ff165270805bd3998de11c"
+    }
+   ]
   }
  ],
  "sets": [
@@ -1023,6 +1056,182 @@
    "stamp": "202611170027",
    "status": "tested",
    "label": "v0.27: v012 + Volume/LED + EXIF + boot to last mode + capture flash"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + EXIF dates + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Boot to the last mode + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Capture flash + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + EXIF dates + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + Boot to the last mode + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + Capture flash + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + EXIF dates + Boot to the last mode + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + EXIF dates + Capture flash + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Boot to the last mode + Capture flash + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + EXIF dates + Boot to the last mode + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + EXIF dates + Capture flash + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + Boot to the last mode + Capture flash + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + EXIF dates + Boot to the last mode + Capture flash + Remember the filter or frame"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "stamp": "202612060028",
+   "status": "experimental",
+   "label": "v012 + Volume and LED rows + EXIF dates + Boot to the last mode + Capture flash + Remember the filter or frame"
   }
  ],
  "builds": [
@@ -1481,6 +1690,198 @@
    "name": "JH_5408202611170027_0FB73A48.bin",
    "sha256": "89d8b61e8e01e7e89807c766e01e6106eb589b4f927f69b9e50b3286430c0639",
    "recipe": "dc76e11713dd59df"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB77726.bin",
+   "sha256": "6a39e52151d778649e42a7f3d11e181df2b2bd19eb52cac0c698c3486fd99753",
+   "recipe": "a7f6fbbd8ce38a7f"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB76CC1.bin",
+   "sha256": "9bb2fa65ac2e6f522090e1ce83883e6475ea720d36bd5966cb1c7d7ecfbfec2a",
+   "recipe": "97b57b3a8b124191"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB7446B.bin",
+   "sha256": "c51b7655174fb05dcc4158df825d250c37bdcb19a80771e3f71ede04aec64679",
+   "recipe": "4de77f23d7fd07d4"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB76F08.bin",
+   "sha256": "92b1e2b612c0f755afee377c0c0ee88412208c0c4eb61092793f9e6ecbfe7a8d",
+   "recipe": "65e8c7d91bf13e43"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB77C5E.bin",
+   "sha256": "2f546873dbbca7c31ea920344b5f8eff688264d772ab62af69269c7eb4658730",
+   "recipe": "b9a441876f9b8f10"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB73A06.bin",
+   "sha256": "b469f4a39983829ae8ebc7cc6f4b066e65e03004c0f1049feda4b52865ae6e77",
+   "recipe": "8730566b4b5c0364"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB764A3.bin",
+   "sha256": "055f24edb7c45eab60c9eb4e52667451224ae3257c410fb3f8fa7df4819acdb3",
+   "recipe": "30a9a82f18a96819"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB771F9.bin",
+   "sha256": "353bfeb2a557b8007c87a0d7f4728c5800be967311e58f77c452042653947cc3",
+   "recipe": "29546ac37b5ee595"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB73C4D.bin",
+   "sha256": "a45e51dcec8de86a6c2a07b1bb147ea24ec9c4d12263aac308e08807456782b4",
+   "recipe": "2c4788f859538d52"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB749A3.bin",
+   "sha256": "89336907884d4a01d72c64261044c33a17ddf85b0f7bb81c6d5b3d15cf408dc5",
+   "recipe": "f25012cbd051749f"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB77440.bin",
+   "sha256": "e273e5fe3850f953c8b682a68c04f2a682447192fe34913af464944de74aa28b",
+   "recipe": "6dd48c7f3856cec1"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB731E8.bin",
+   "sha256": "8f1ad385ff189311a50471d9cc2ad5be9a218fcc49581e7016bcdee319f48d65",
+   "recipe": "25779b415873084b"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB73F3E.bin",
+   "sha256": "961465e5b35f7155ae516290bb313991fcf7ca25ec47b8cf0d2cd19f0db734f3",
+   "recipe": "361909c248e4b485"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB769DB.bin",
+   "sha256": "9faf4748b7236a5286ff9a82ed8b89aa5ff361e5f4f18daf53d20203cdd96a73",
+   "recipe": "ce460f2b326f76dd"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB74185.bin",
+   "sha256": "b5f8f723bf9eb426ca69433b72e16a2f65d61ddf583c9bcf33b22662de91091a",
+   "recipe": "389386bcd88e9d0a"
+  },
+  {
+   "base": "v012",
+   "mods": [
+    "v012/volume-led",
+    "v012/exif",
+    "v012/boot-last-mode",
+    "v012/capture-flash",
+    "v012/remember-look"
+   ],
+   "dump": "v012-clean",
+   "name": "JH_5408202612060028_0FB73720.bin",
+   "sha256": "6c419a4830ee96e1b3d9157e27628b81314729815bb517e97ce3a5a39f8f53ca",
+   "recipe": "9302893cc936d3b1"
   }
  ]
 }

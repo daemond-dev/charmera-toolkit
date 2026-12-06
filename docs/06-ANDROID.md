@@ -340,6 +340,35 @@ exact artifacts:
 - from the cleaned copy: `JH_5408202611170027_0FB73A48.bin`, SHA-256
   `89d8b61e8e01e7e89807c766e01e6106eb589b4f927f69b9e50b3286430c0639`
 
+### Remember the filter or frame (experimental, not yet tried on a camera)
+
+Stock v012 clears the photo look every time photo mode opens, so the camera always starts on plain colour. This mod
+keeps the look you last picked with Up/Down (Cool, Warm, Black & White, the four frames, the four pixel filters) and
+puts it back when photo mode opens, after a power-off too. Video mode is unchanged: it clears the look as before, and
+photo mode brings it back.
+
+How it works, all in v012 (VA = file offset - 0x200):
+
+- The look is the byte at RAM 0x10F985: 0 none, 1 to 3 the CDSP colour effects (set by 0x2D374; 3 is Black & White),
+  4 to 7 the frames (drawn from the index per frame, 0xED08), 8 to 11 the pixel filters (read at capture, 0x6E2E4).
+  Photo-state entry (0x1D514) stores 0 there; the Up and Down handlers (0x1DC74, 0x1DD0C) step it and always end with
+  `bl 0x2D374`; photo-state exit calls 0x2D374(0).
+- Save: both `bl 0x2D374` calls (0x1DCA4, 0x1DD40) go to a 9-instruction routine that copies the look into the spare
+  settings byte +0x62, sets the dirty flag +0xFA when it changed, and jumps on to 0x2D374 with r0 untouched. Same
+  pattern as boot-last-mode's +0x61.
+- Restore: photo-state entry calls 0xEB94 at 0x1D5B4, after the preview start; 0xEB94 is only `mov pc, lr`. That call
+  goes to a routine that reads +0x62 (anything above 11 counts as 0), writes it to the look byte and, when it isn't 0,
+  calls 0x2D374 (the look for 1 to 3, else 0) and shows its icon (0x21BAC with look + 0x5F, as the key handlers do).
+- The code (124 bytes) sits at VA 0x62290..0x6230B in the dead ssv_wifi block, after boot-last-mode's 0x62230..0x62287
+  and before the string at 0x6240C. Nothing outside that block branches or points into it in v012.
+- No code in v012 reads or writes settings bytes +0x58 to +0xCB, and both public dumps hold 0 at +0x62, so an existing
+  camera starts on plain colour as before. The camera saves its settings on its own schedule, so a look picked a few
+  seconds before switching off can be lost (as with boot-last-mode).
+
+It was checked in an emulator (Unicorn, the two new routines with the stock calls stubbed: every look 0 to 11, an
+out-of-range byte, save with and without a change, registers and stack preserved), not on a camera. What only a
+camera can show: that the colour effect sticks when set this early in photo-state entry, and that the icon draws.
+
 ### Custom build (pick a base and mods)
 
 Since 0.28, the version menu's last row, **Custom: pick base and mods**, opens a base menu and one box per mod of that

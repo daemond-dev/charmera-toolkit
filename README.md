@@ -13,7 +13,8 @@ which camera you have before anything gets written.
   - real dates in the photos' EXIF
   - booting straight into the last mode you used
   - a quick black flash on screen when you take a shot
-- Pick your own mix of those, or go back to stock. EXIF dates, boot to last mode and capture flash are for OV9732
+  - photo mode opening on the filter or frame you last picked (experimental)
+- Pick your own mix of those, or go back to stock. EXIF dates, boot to last mode, capture flash and remember the filter are for OV9732
   cameras (base v012) only. SP140A cameras get Volume/LED, and it's still experimental there.
 - Tell which firmware a camera runs from the photos on its card, without opening it up.
 - Back up and restore the camera's flash chip with a 3.3 V chip programmer (a CH341A board or a Pico), for when
